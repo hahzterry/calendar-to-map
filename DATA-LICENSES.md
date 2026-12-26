@@ -17,3 +17,8 @@ Cities you build yourself are made on your own computer from the same public sou
 Other parts loaded by the page:
 - [MapLibre GL JS](https://maplibre.org/) (BSD-3-Clause), loaded from the jsDelivr CDN.
 - [Barlow and Barlow Condensed](https://fonts.google.com/specimen/Barlow) fonts (SIL Open Font License), loaded from Google Fonts.
+
+
+## Atlanta public edition
+
+Atlanta map data in `web/cities/atlanta/` is derived from OpenStreetMap, including example mission coordinates. Keep the ODbL attribution, provide the derived database under ODbL, and retain the source files and builder when redistributing the map. See `coverage.json` for extracted layer coverage. The public build also includes a local copy of MapLibre GL JS 4.7.1 (BSD-3-Clause); its license is in `web/discover/vendor/LICENSE.txt`.

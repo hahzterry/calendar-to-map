@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lumee Maps — Atlanta Social Missions</title><meta name="description" content="Explore Atlanta, meet up with friends, find networking and public date ideas, and play social missions.">
+<meta name="theme-color" content="#151019">
+<link href="vendor/maplibre-gl.css" rel="stylesheet"><link rel="stylesheet" href="map.css">
+</head>
+<body>
+<header class="nav"><a class="wordmark" href="https://lumeebooth.com/">lumee<span>booth.</span><small>MAPS</small></a><div class="city"><span class="live-dot"></span><strong>ATLANTA</strong><small>GEORGIA, USA</small></div><a class="host" href="https://lumeebooth.com/events/">Browse events ↗</a></header>
+<main class="app">
+ <aside class="panel" aria-label="Discover Atlanta events">
+  <div class="intro"><div class="subhead">ATLANTA SOCIAL MISSIONS</div><h1>What's<br>the <em>move?</em></h1><p>Find something to do together. Break the ice with a mission.</p></div>
+  <div class="notice" id="notice" role="status">Loading Atlanta missions…</div>
+  <div class="segmented" role="group" aria-label="Event map view"><button id="discover" aria-pressed="true">Discover</button><button id="saved" aria-pressed="false">My list <span id="saved-count">0</span></button></div>
+  <div class="social-mode" aria-label="Mission interests"><p>WHAT ARE YOU IN THE MOOD FOR?</p><div id="social-filters" class="chips"></div><p id="social-note" class="small-note">Find local experiences to share with friends or discover solo.</p></div><div class="controls"><label class="sr" for="search">Search events or venues</label><input id="search" type="search" placeholder="Search places or events…" autocomplete="off"><div class="chips" id="filters" aria-label="Event categories"></div><label class="sr" for="when">Date range</label><select id="when"><option value="all">All upcoming</option><option value="today">Today</option><option value="week">Next 7 days</option></select></div>
+  <section class="passport" aria-label="Local mission passport"><div><span>YOUR MISSION PASSPORT</span><b id="passport-level">CITY ROOKIE</b><small>Personal progress on this device</small></div><div class="xp"><strong id="xp">0</strong><small>XP</small></div><button type="button" id="reset-passport" aria-label="Reset personal mission passport" title="Reset passport">↺</button></section>
+  <div class="list-head"><h2 id="list-title">Explore missions</h2><span id="total">0 results</span></div>
+  <div id="list" class="list" aria-live="polite"></div>
+  <div class="panel-footer"><span>Planning your own event?</span><a href="https://lumeebooth.com/">Book a Lumee Booth activation ↗</a></div>
+ </aside>
+ <section class="map-shell" aria-label="Interactive Atlanta map">
+  <div id="map"></div><div id="map-message" class="map-message" role="status">Loading city map…</div>
+  <div class="map-top"><div><strong>ATL</strong><span>Explore the city</span></div><button id="recenter" type="button">⌖ Reset map</button><button id="pitch" type="button" aria-pressed="false">3D</button></div>
+  <div id="detail" class="detail" hidden><button class="close" id="close-detail" aria-label="Close event detail">×</button><div id="detail-content"></div></div>
+  <div class="map-caption"><span>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">ODbL</a></span><span>Public event discovery · not live tracking</span></div>
+ </section>
+</main>
+<dialog id="game-dialog" class="game-dialog" aria-labelledby="game-title">
+ <header><div><p id="game-mode">SOCIAL QUEST</p><h2 id="game-title">Break the ice.</h2></div><button type="button" id="game-close" aria-label="Close quest">×</button></header>
+ <p class="game-disclaimer" id="game-intro">Play together on one device. Take turns, skip anything, and only continue by mutual choice. No answers are recorded.</p>
+ <div id="game-round" class="game-round">
+  <div class="game-counter" id="game-counter">ROUND 1 / 3</div>
+  <h3 id="game-prompt"></h3><p id="game-copy"></p>
+ </div><p class="small-note" id="game-status" aria-live="polite"></p>
+ <div class="game-actions"><button type="button" id="game-next" class="cta">Next prompt</button><button type="button" id="game-skip">Skip</button></div>
+ <button type="button" id="game-finish" class="cta" hidden>Mark quest complete +25 XP</button>
+ <p class="small-note">XP is local, self-reported fun. Not proof of attendance, a prize, or a rating of people.</p>
+</dialog>
+<script src="vendor/maplibre-gl.js"></script>
+<script type="module" src="main.mjs"></script>
+</body>
+</html>

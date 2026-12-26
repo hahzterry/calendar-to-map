@@ -1,3 +1,19 @@
+# Lumee Maps — Atlanta Social Missions
+
+An original event-first, mobile-friendly social discovery prototype, extended from Calendar to Open-World Mission Map.
+
+**Public Vercel edition** (no private calendar data):
+- Node.js 22, `npm install`, `npm test`, `npm run build`; output directory `dist`.
+- Local preview: `npm run dev`, then open http://127.0.0.1:4173.
+- Explore actual Atlanta map geometry, seven explicitly illustrative missions, social intent filters, shareable mission links, and a pass-and-play icebreaker/XP passport.
+- Replace the sample mission feed in `web/discover/events.json`, or configure a public JSON endpoint in `web/discover/config.mjs`.
+- See [Atlanta social edition setup and production roadmap](docs/ATLANTA-SOCIAL.md).
+- The Python calendar server described below is **local-only**; never deploy it publicly. It is not part of the Vercel build. Do not publish private calendar URLs, home/work addresses or personal information as mission pins.
+
+---
+
+## Original upstream calendar project documentation
+
 # Calendar to Open-World Mission Map
 
 See your week as missions on an open-world-game style map of your city. Every calendar event becomes a pin.
